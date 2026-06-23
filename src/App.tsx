@@ -37,12 +37,12 @@ const slideVariants = {
 const slideTransition = {
   duration: 0.5,
   ease: "easeInOut",
-} as const;
+};
 
 export default function App() {
   const [slideIndex, setSlideIndex] = useState(0);
   const [direction, setDirection] = useState(1);
-  
+
   const isLockedRef = useRef(false);
   const touchStartX = useRef<number | null>(null);
   const touchStartY = useRef<number | null>(null);
@@ -100,14 +100,14 @@ export default function App() {
   // Wheel scroll navigation
   const handleWheel = (e: React.WheelEvent) => {
     if (isLockedRef.current) return;
-    
+
     // Check if the scroll event occurred inside a container that can scroll vertically
     let target = e.target as HTMLElement | null;
     while (target && target !== e.currentTarget) {
       const isScrollable = target.scrollHeight > target.clientHeight;
       const overflowStyle = window.getComputedStyle(target).overflowY;
       const hasSecondaryScroll = overflowStyle === 'auto' || overflowStyle === 'scroll' || target.classList.contains('overflow-y-auto');
-      
+
       if (isScrollable && hasSecondaryScroll) {
         const scrollTop = target.scrollTop;
         const maxScroll = target.scrollHeight - target.clientHeight;
@@ -123,7 +123,7 @@ export default function App() {
       }
       target = target.parentElement;
     }
-    
+
     // Threshold of 30px
     if (Math.abs(e.deltaY) > 30) {
       if (e.deltaY > 0) {
@@ -152,24 +152,14 @@ export default function App() {
     const absoluteDiffX = Math.abs(diffX);
     const absoluteDiffY = Math.abs(diffY);
 
-    // Determine strongest slide direction with 60px requirement
+    // Only change slides on horizontal swipes to allow natural vertical content scrolling on mobile
     if (absoluteDiffX > absoluteDiffY) {
       if (absoluteDiffX > 60) {
         if (diffX < 0) {
-          // swiped left
+          // swiped left (next slide)
           changeSlide(slideIndex + 1, 1);
         } else {
-          // swiped right
-          changeSlide(slideIndex - 1, -1);
-        }
-      }
-    } else {
-      if (absoluteDiffY > 60) {
-        if (diffY < 0) {
-          // swiped up
-          changeSlide(slideIndex + 1, 1);
-        } else {
-          // swiped down
+          // swiped right (previous slide)
           changeSlide(slideIndex - 1, -1);
         }
       }
@@ -209,7 +199,7 @@ export default function App() {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       onClick={() => containerRef.current?.focus()}
-      className="relative w-screen h-screen overflow-hidden bg-black select-none cursor-default outline-none-important focus:outline-none"
+      className="relative w-screen h-[100dvh] overflow-hidden bg-black select-none cursor-default outline-none-important focus:outline-none"
     >
       <AnimatePresence mode="wait" custom={direction}>
         <motion.div

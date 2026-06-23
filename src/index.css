@@ -49,8 +49,10 @@ body {
 }
 
 .scrollbar-none {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
 }
 
 .liquid-glass {
@@ -68,16 +70,15 @@ body {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1.4px; /* The border thickness */
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.45) 0%,
-    rgba(255, 255, 255, 0.15) 20%,
-    rgba(255, 255, 255, 0.0) 40%,
-    rgba(255, 255, 255, 0.0) 60%,
-    rgba(255, 255, 255, 0.15) 80%,
-    rgba(255, 255, 255, 0.45) 100%
-  );
+  padding: 1.4px;
+  /* The border thickness */
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(255, 255, 255, 0.15) 20%,
+      rgba(255, 255, 255, 0.0) 40%,
+      rgba(255, 255, 255, 0.0) 60%,
+      rgba(255, 255, 255, 0.15) 80%,
+      rgba(255, 255, 255, 0.45) 100%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -100,15 +101,13 @@ body {
   inset: 0;
   border-radius: inherit;
   padding: 1.4px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.5) 0%,
-    rgba(255, 255, 255, 0.2) 20%,
-    rgba(255, 255, 255, 0.0) 40%,
-    rgba(255, 255, 255, 0.0) 60%,
-    rgba(255, 255, 255, 0.2) 80%,
-    rgba(255, 255, 255, 0.5) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.5) 0%,
+      rgba(255, 255, 255, 0.2) 20%,
+      rgba(255, 255, 255, 0.0) 40%,
+      rgba(255, 255, 255, 0.0) 60%,
+      rgba(255, 255, 255, 0.2) 80%,
+      rgba(255, 255, 255, 0.5) 100%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -132,15 +131,13 @@ body {
   inset: 0;
   border-radius: inherit;
   padding: 1.4px;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.5) 0%,
-    rgba(255, 255, 255, 0.2) 20%,
-    rgba(255, 255, 255, 0.0) 40%,
-    rgba(255, 255, 255, 0.0) 60%,
-    rgba(255, 255, 255, 0.2) 80%,
-    rgba(255, 255, 255, 0.5) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.5) 0%,
+      rgba(255, 255, 255, 0.2) 20%,
+      rgba(255, 255, 255, 0.0) 40%,
+      rgba(255, 255, 255, 0.0) 60%,
+      rgba(255, 255, 255, 0.2) 80%,
+      rgba(255, 255, 255, 0.5) 100%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -152,25 +149,29 @@ body {
 /* Main Slide Heading / Hero (H1) */
 .slide-heading-hero {
   @apply font-heading text-white tracking-tight leading-[1.1] sm:leading-[1.0];
-  font-size: clamp(1.65rem, 3vw + 0.4rem, 2.5rem); /* Fluid downscaled elegant display header */
+  font-size: clamp(1.65rem, 3vw + 0.4rem, 2.5rem);
+  /* Fluid downscaled elegant display header */
 }
 
 /* Secondary Slide Heading or large statements (H2) */
 .slide-heading-sub {
   @apply font-heading text-white leading-tight tracking-[0.01em];
-  font-size: clamp(1.25rem, 1.8vw + 0.4rem, 1.65rem); /* High-density statement subheadings */
+  font-size: clamp(1.25rem, 1.8vw + 0.4rem, 1.65rem);
+  /* High-density statement subheadings */
 }
 
 /* Minor/Card Headings (H3) */
 .slide-heading-card {
   @apply font-heading font-semibold text-white leading-tight;
-  font-size: clamp(0.95rem, 0.8vw + 0.65rem, 1.25rem); /* Slightly more compact card headers */
+  font-size: clamp(0.95rem, 0.8vw + 0.65rem, 1.25rem);
+  /* Slightly more compact card headers */
 }
 
 /* Regular Body/Description Paragraph */
 .slide-paragraph-body {
   @apply font-body font-light text-white/80 leading-relaxed;
-  font-size: clamp(0.85rem, 0.25vw + 0.75rem, 0.975rem); /* Slightly decreased body font size for ultra-sharp density */
+  font-size: clamp(0.85rem, 0.25vw + 0.75rem, 0.975rem);
+  /* Slightly decreased body font size for ultra-sharp density */
 }
 
 /* Fluid utility class for matching standard slide body text size without weight overrides */
@@ -181,7 +182,8 @@ body {
 /* Small Card/List Body Description */
 .slide-paragraph-small {
   @apply font-body font-light text-white/60 leading-normal;
-  font-size: clamp(0.7rem, 0.25vw + 0.625rem, 0.825rem); /* Slightly downscaled secondary paragraph texts */
+  font-size: clamp(0.7rem, 0.25vw + 0.625rem, 0.825rem);
+  /* Slightly downscaled secondary paragraph texts */
 }
 
 /* Upper small uppercase badges / category labels */
@@ -191,8 +193,13 @@ body {
 
 /* Infinite Marquee Train Animation */
 @keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .animate-marquee {
@@ -205,5 +212,8 @@ body {
   animation-play-state: paused;
 }
 
-
-
+/* Hard-accelerated smooth inertial momentum scrolling on iOS/mobile */
+.overflow-y-auto {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
